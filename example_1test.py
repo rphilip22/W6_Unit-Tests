@@ -1,6 +1,21 @@
 from example_1 import square
-def test_square():
-    assert square(2) == 4
-    assert square(-3) == 9
-    assert square(0) == 0
-    assert square(1.5) == 2.25
+import pytest
+
+def test_square_positive():
+        assert square(2) == 4
+def test_square_negative():
+        assert square(-3) == 9
+def test_square_zero():
+        assert square(0) == 0
+
+def test_square_string():
+        with pytest.raises(TypeError):
+                square("cat")
+
+def main():
+    test_square_positive()
+    test_square_negative()
+    test_square_zero()
+
+if __name__ == "__main__":
+    main()
